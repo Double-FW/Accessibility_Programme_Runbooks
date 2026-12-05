@@ -40,3 +40,7 @@ Run python3 validation/check.py after changes. Revisit acceptance scenarios affe
 ## Design, branding and QA planning
 
 Apply framework/design-and-brand-systems.md in both runbooks. Plan these capabilities and their owners/capacity explicitly. Use templates/system-assurance-plan.md to link every in-scope foundation/practice to guidance, manual tests and meaningful automatable checks or a justified manual-primary classification; link every pattern/component to design requirements, techniques, methodologies, reference implementations and user ACT-style scripts. Preserve IDs/revisions and consumer dependencies rather than duplicating assets. Keep gaps owned, usability distinct from conformance and the six brand purposes visible without erasing brand identity. Do not invent reference code, tests or ACT approval status.
+
+## Agentic experience
+
+For authorised agents assisting programme activities, recommendations and handovers, consult the [LGIR+S specification](https://github.com/Double-FW/LGIR-S-Agentic-Experience-Principles/blob/main/SPECIFICATION.md) and relevant Understanding pages. Where agents support a programme workflow, map actual authority, human decisions, evidence, handovers and recovery. Apply the runbooks and existing decision routes. Treat its candidate criteria as draft guidance and distinguish proposed measures from observed results.
