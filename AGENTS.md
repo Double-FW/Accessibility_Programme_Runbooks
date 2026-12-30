@@ -6,7 +6,7 @@ These instructions apply throughout this repository. Create and maintain a conci
 
 ## Start and retrieve
 
-1. Read README.md and the selected runbook, then framework/programme-cycle.md and framework/decision-routing.md.
+1. Read README.md and the [programme activity catalogue](validation/activity_catalogue.md) to locate a stage, then the selected runbook, framework/programme-cycle.md and framework/decision-routing.md. The catalogue is a derivative routing view, not a separate authority.
 2. Confirm the task, next decision, scope, human owner, available evidence and permitted actions. For programme design, use prompts/design-programme.md.
 3. Resolve source IDs through sources/catalogue.yaml. Read owning guidance, qualifications and current authority before applying it; use a consistent repository commit for a work package.
 4. Record missing facts and proposed assumptions separately. Ask for the minimum information needed for the next material decision; continue independent authorised work.
@@ -35,7 +35,7 @@ Mark every synthetic example explicitly. Synthetic evidence cannot support real 
 
 Keep P/E/C/S/R identifiers stable. Shared stages belong in framework/programme-cycle.md and workflows/programme.yaml; runbooks add audience-specific routing. If source routes change, update catalogue.yaml and regenerate/check its Markdown view with validation/check.py --write-source-index. Do not claim behavioural enforcement or operational effectiveness from these checks.
 
-Run python3 validation/check.py after changes. Revisit acceptance scenarios affected by a change and document observations and limits. Report the files changed, validation performed, open issues and adoption state. Use CONTRIBUTING.md and ADOPTION.md for release preparation.
+Regenerate the activity catalogue with python3 validation/check.py --write-activity-index when workflow fields change. Run python3 validation/check.py after changes. Revisit acceptance scenarios affected by a change and document observations and limits. Report the files changed, validation performed, open issues and adoption state. Use CONTRIBUTING.md and ADOPTION.md for release preparation.
 
 ## Design, branding and QA planning
 

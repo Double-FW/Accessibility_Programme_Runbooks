@@ -27,6 +27,40 @@ def slug(text):
     text=re.sub(r'[`*_]','',text).lower()
     return ''.join(c for c in text if c.isalnum() or c in '-_ ').replace(' ','-')
 
+def activity_index():
+    """Render a review-only overview of the structured stages, not a new workflow."""
+    def cell(value):
+        return str(value).replace('|', r'\|').replace('\n', ' ')
+    def items(values):
+        return '; '.join(values)
+    groups = [
+        ('Shared programme stages', workflow['stages'], workflow['stage_owner']),
+        ('Employee-facing activities', workflow['variants']['employee'], workflow['variant_owner']['employee']),
+        ('Customer-facing activities', workflow['variants']['customer'], workflow['variant_owner']['customer']),
+    ]
+    total = sum(len(rows) for _, rows, _ in groups)
+    lines = [
+        '# Programme activity catalogue', '',
+        f'**Status:** {workflow["status"]}; structured definitions only. {total} activities are shown below. Human owner labels are functions to confirm locally, not appointments. The catalogue neither authorises actions nor proves that any activity is completed or effective.', '',
+        'Generated from [programme.yaml](../workflows/programme.yaml); read the linked human stage for full prerequisites, activities, AI assistance, permission limits and source IDs. Use the [decision routes](../framework/decision-routing.md) for the existing gates and branches and [human and AI responsibilities](../framework/human-ai-responsibilities.md) before any action.', '',
+        'The P, E and C identifiers are scoped to **this repository**; its C01–C06 activities are not the C00–C10 customer lifecycle identifiers in the separate lifecycle framework.', '',
+        '## Contents', '',
+    ]
+    lines.extend(f'- [{title}](#{slug(title)})' for title, _, _ in groups)
+    for title, rows, owner in groups:
+        lines += ['', '## '+title, '',
+                  '| Activity | When to undertake it | Proposed human owner | Evidence and handoff | Exit condition | Next / return |',
+                  '| --- | --- | --- | --- | --- | --- |']
+        for row in rows:
+            heading=row['id']+' — '+row['title']
+            label=f'[{heading}](../{owner}#{slug(heading)})'
+            lines.append('| '+ ' | '.join([label, cell(row['trigger']), cell(row['human_owner']),
+                         cell(items(row['evidence_required'])), cell(row['exit_condition']),
+                         cell(row['next_route']+' / '+row['return_route'])])+' |')
+    lines += ['', '## Maintenance', '',
+              'This repository-only navigation view is excluded from the existing dataset allowlist. Use the authoritative human stage, workflow and decision records; do not ingest this view as independent evidence. Regenerate with python validation/check.py --write-activity-index after reviewing source changes. The ordinary checker rejects a stale view.', '']
+    return '\n'.join(lines)
+
 def record_errors(kind, record, real=False):
     """Check declared shape and guard presence only; never authenticate content."""
     errors=[]
@@ -148,6 +182,8 @@ def check():
         if not (ROOT/systems[key]).is_file():errors.append('systems: missing '+key)
     index=(ROOT/'sources/README.md')
     if not index.exists() or index.read_text()!=source_index():errors.append('source Markdown view differs from catalogue')
+    activity=(ROOT/'validation/activity_catalogue.md')
+    if not activity.exists() or activity.read_text()!=activity_index():errors.append('activity Markdown view differs from workflow')
     local_links=0
     for p in ROOT.rglob('*.md'):
         content=p.read_text()
@@ -180,7 +216,8 @@ def report(counts,errors,tests):
     return output
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--write-source-index',action='store_true');parser.add_argument('--write-report',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--write-source-index',action='store_true');parser.add_argument('--write-report',action='store_true');parser.add_argument('--write-activity-index',action='store_true');args=parser.parse_args()
+    if args.write_activity_index:(ROOT/'validation/activity_catalogue.md').write_text(activity_index())
     if args.write_source_index:(ROOT/'sources/README.md').write_text(source_index())
     if args.write_report and not (ROOT/'validation/report.md').exists():(ROOT/'validation/report.md').write_text('# Validation report\n\nPending execution.\n')
     counts,errors=check();tests=fixtures()
