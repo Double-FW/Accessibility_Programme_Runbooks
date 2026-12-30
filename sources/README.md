@@ -60,13 +60,13 @@ For current-source handling use [source use and change](../framework/source-use-
 
 **Operating model** — Connect organisational intent, human context, delivery, evidence and decisions.
 
-[Discover owning guidance](https://github.com/Double-FW/Synchronistic-Design-Formal-Operating-Model/blob/main/Synchronistic_Design_Formal_Operating_Model_v0.1.md) · [Retrieved revision](https://github.com/Double-FW/Synchronistic-Design-Formal-Operating-Model/blob/7e4dbc16eb4f4807ddf25d0b421c4d365e252780/Synchronistic_Design_Formal_Operating_Model_v0.1.md)
+[Discover owning guidance](https://github.com/Double-FW/Design_Thinking/blob/main/operating-model/alignment-and-routing/synchronistic-operating-cycle.md) · [Retrieved revision](https://github.com/Double-FW/Synchronistic-Design-Formal-Operating-Model/blob/7e4dbc16eb4f4807ddf25d0b421c4d365e252780/Synchronistic_Design_Formal_Operating_Model_v0.1.md)
 
 **Owning repository:** `Double-FW/Synchronistic-Design-Formal-Operating-Model`. **Path:** `Synchronistic_Design_Formal_Operating_Model_v0.1.md`.
 
 **Verification:** 2026-11-08; retrieved; routing_review_only. **Authority classification:** advisory_guidance. **Local adoption:** not_adopted.
 
-**Used by:** P01, P04, P05, C01, C04. **Limitations:** Entry point and routing reviewed; no independent audit of all downstream guidance or external citations.
+**Used by:** P01, P04, P05, C01, C04. **Limitations:** Entry point and routing reviewed; no independent audit of all downstream guidance or external citations. Design Thinking discovery route is draft for review; repository, path, hashes and retrieved revision identify the historical source, not an adopted replacement.
 
 ## S06
 

@@ -116,8 +116,8 @@ sources:
   review_status: routing_review_only
   authority_type: advisory_guidance
   limitations: Entry point and routing reviewed; no independent audit of all downstream
-    guidance or external citations.
-  discovery_url: https://github.com/Double-FW/Synchronistic-Design-Formal-Operating-Model/blob/main/Synchronistic_Design_Formal_Operating_Model_v0.1.md
+    guidance or external citations. Design Thinking discovery route is draft for review; repository, path, hashes and retrieved revision identify the historical source, not an adopted replacement.
+  discovery_url: https://github.com/Double-FW/Design_Thinking/blob/main/operating-model/alignment-and-routing/synchronistic-operating-cycle.md
   resolved_url: https://github.com/Double-FW/Synchronistic-Design-Formal-Operating-Model/blob/7e4dbc16eb4f4807ddf25d0b421c4d365e252780/Synchronistic_Design_Formal_Operating_Model_v0.1.md
   used_by:
   - P01
