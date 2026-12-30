@@ -39,6 +39,7 @@ The [source-change process](framework/source-use-and-change.md) separates curren
 
 ## Contents
 
+- [Programme activity catalogue](validation/activity_catalogue.md) — repository-only generated navigation for all shared and audience-specific stages.
 - [Decision routing](framework/decision-routing.md)
 - [Reporting and learning](framework/reporting-and-learning.md)
 - [Machine-readable workflow definitions](workflows/programme.yaml)
